@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple CAPTCHA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Captcha Validation</h2>
+    <div class="captcha-box">
+      <canvas id="captcha" width="150" height="50"></canvas>
+      <button onclick="generateCaptcha()">⟳</button>
+      <script>
+      (function(){
+        const generateBtn = document.querySelector('.captcha-box button[onclick="generateCaptcha()"]');
+        const submitBtn = document.querySelector('button[onclick="validateCaptcha()"]');
+        const input = document.getElementById('captcha-input');
+
+        // Press Enter in the input to submit
+        if (input && submitBtn) {
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              submitBtn.click();
+            }
+          });
+        }
+
+        // Make the generate button respond to Enter/Space when focused
+        if (generateBtn) {
+          generateBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+              e.preventDefault();
+              generateBtn.click();
+            }
+          });
+        }
+
+        // Optional: Alt+G to regenerate CAPTCHA
+        document.addEventListener('keydown', (e) => {
+          if ((e.altKey || e.metaKey) && e.key.toLowerCase() === 'g') {
+            e.preventDefault();
+            generateBtn && generateBtn.click();
+          }
+        });
+      })();
+      </script>
+    </div>
+    <input type="text" id="captcha-input" placeholder="Enter Captcha" />
+    <button onclick="validateCaptcha()">Submit</button>
+    <p id="message"></p>
+    <p id="timer-message">CAPTCHA will expire in <span id="countdown">30</span> seconds.</p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

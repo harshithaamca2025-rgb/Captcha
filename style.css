@@ -1,0 +1,130 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+  }
+  
+  .container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  .captcha-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  
+  canvas {
+    border: 1px solid #ccc;
+    background-color: #eee;
+    margin-right: 10px;
+  }
+  
+  input {
+    padding: 8px;
+    width: 80%;
+    margin-bottom: 10px;
+  }
+  
+  button {
+    padding: 8px 16px;
+    margin: 5px;
+    cursor: pointer;
+  }
+  
+  #message {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  /* animated, attractive background */
+  body {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* colorful moving gradient */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: -2;
+    background: linear-gradient(120deg, #89f7fe 0%, #66a6ff 40%, #c471f5 70%, #fbd786 100%);
+    background-size: 200% 200%;
+    filter: blur(60px) saturate(120%);
+    opacity: 0.95;
+    animation: gradientShift 12s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* soft drifting blobs for depth */
+  body::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 15% 25%, rgba(255, 200, 200, 0.35) 0 12%, transparent 30%),
+      radial-gradient(circle at 80% 40%, rgba(150, 200, 255, 0.28) 0 10%, transparent 28%),
+      radial-gradient(circle at 50% 85%, rgba(200, 150, 255, 0.22) 0 14%, transparent 34%);
+    background-size: 200% 200%;
+    filter: blur(36px);
+    animation: blobDrift 14s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* keep main content above animated layers */
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* subtle floating particles using pseudo elements on container */
+  .container::before,
+  .container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 12px 12px;
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+    animation: particlesDrift 10s linear infinite;
+  }
+
+  .container::after {
+    mix-blend-mode: soft-light;
+    opacity: 0.35;
+    animation-duration: 18s;
+    transform: rotate(45deg);
+  }
+
+  /* keyframes */
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes blobDrift {
+    0% { transform: translateY(0) scale(1); opacity: 0.95; }
+    25% { transform: translateY(-12px) scale(1.02); }
+    50% { transform: translateY(-24px) scale(1.03); opacity: 0.9; }
+    75% { transform: translateY(-12px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); opacity: 0.95; }
+  }
+
+  @keyframes particlesDrift {
+    0% { background-position: 0 0; }
+    100% { background-position: 80px 80px; }
+  }
+  
