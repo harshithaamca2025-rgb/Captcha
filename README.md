@@ -1,6 +1,8 @@
 # Simple CAPTCHA Validation System
 
 **Author:** Aragonda Harshitha
+<h1>https://harshithaamca2025-rgb.github.io/Captcha/</h1>
+<h2>Live link of this project</h2>
 
 ------------------------------------------------------------------------
 
